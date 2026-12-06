@@ -40,15 +40,14 @@ The first command exits with status 1 and the second with status 0. The argument
 
 ```mermaid
 flowchart TD
-    P["Proposed company blueprint"] --> V["validateBlueprint"]
-    C["Capability catalogue and limits"] --> V
-    F["Artifact path rules"] --> V
-    V --> E["Index employees and match tools to modes"]
-    E --> A["Index artifacts, producers and source files"]
-    A --> W["Index workflow steps and their dependencies"]
-    W --> D["Check source producers against upstream steps"]
-    D --> R["Check review criteria and missing tool requests"]
-    R --> O["Return ok and field-level errors"]
+    B["Proposed blueprint"] --> E["Roles and tools"]
+    B --> A["Artifact sources"]
+    B --> W["Workflow steps"]
+    E --> C["Check allowed modes"]
+    A --> L["Check source is upstream"]
+    W --> L
+    C --> R["ok and field-level errors"]
+    L --> R
 ```
 
 In the wider system, a model can propose the plan. The dashboard reads a stored plan revision and its approval state, and the bridge handles execution work. Those services sit outside this snapshot. Everything shown in the recording, including the error path, comes from ordinary JavaScript.
